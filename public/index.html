@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generador de miniaturas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect y='3' width='16' height='10' rx='2' fill='%232346e0'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/estilos.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <form class="mesa" id="generador">
+    <h1 class="oculto">Generador de miniaturas</h1>
+
+    <div class="textos">
+      <label class="titulo">
+        <span class="oculto">Título</span>
+        <textarea name="titulo" rows="3" maxlength="90" required placeholder="Escribe el título"></textarea>
+      </label>
+      <label class="prompt">
+        Describe el fondo (opcional)
+        <input name="fondo" maxlength="300" autocomplete="off" placeholder="Un estudio con luces de neón y estanterías" aria-describedby="ayuda-fondo">
+      </label>
+      <p id="ayuda-fondo">Se genera una sola imagen y se recorta para cada miniatura. Si lo dejas vacío, el fondo es azul y no gasta créditos de IA.</p>
+    </div>
+
+    <label class="foto">
+      <input class="oculto" type="file" name="foto" accept="image/*">
+      <img alt="Tu foto" hidden>
+      <span>Elige tu foto o suéltala aquí</span>
+    </label>
+
+    <div class="controles">
+      <fieldset>
+        <legend class="oculto">Miniaturas que se generan</legend>
+        <label><input type="checkbox" name="formato" value="youtube" checked> YouTube</label>
+        <label><input type="checkbox" name="formato" value="short" checked> Short</label>
+        <label><input type="checkbox" name="formato" value="og" checked> Open Graph</label>
+        <label><input type="checkbox" name="formato" value="instagram" checked> Instagram</label>
+      </fieldset>
+      <button type="submit">Generar miniaturas</button>
+      <p class="estado" role="status"></p>
+      <div class="avance" hidden>
+        <progress aria-label="Progreso"></progress>
+        <ol></ol>
+      </div>
+    </div>
+  </form>
+
+  <main class="pliego"></main>
+  <button class="todas" type="button" hidden>Descargar las seleccionadas</button>
+</body>
+</html>
